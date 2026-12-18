@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberglass — The Open-Hand Duel</title>
+<meta name="description" content="A complete original card game: both hands face up, a Fate card sets trump every trick, and every losing card shatters into shards.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Emberglass, the open-hand card duel">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◆</span> EMBERGLASS</div>
+    <div id="trick-banner" class="trick-banner">The Open-Hand Duel</div>
+    <div class="top-actions">
+      <span id="deck-count" class="deck-count" title="Cards left in the deck"></span>
+      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ Sound</button>
+      <button id="btn-restart" type="button" title="Restart the duel (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="table" aria-label="Card table">
+    <div id="opp-info" class="duelist opp"></div>
+    <div id="opp-hand" class="hand opp-hand" aria-label="Opponent hand, face up"></div>
+
+    <div id="fate-zone" aria-label="Fate card: its suit is trump this trick"></div>
+
+    <div id="trick-zone" aria-label="Cards played this trick">
+      <div id="trick-opp" class="trick-slot"></div>
+      <div id="versus" aria-hidden="true">✦</div>
+      <div id="trick-player" class="trick-slot"></div>
+    </div>
+
+    <aside id="rail" aria-label="Duel log and suit powers">
+      <h2>Suit powers <span>when you win a trick</span></h2>
+      <ul id="powers"></ul>
+      <h2 class="log-title">Duel log</h2>
+      <ol id="log" aria-live="polite"></ol>
+    </aside>
+
+    <div id="player-info" class="duelist player"></div>
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    <div id="player-actions">
+      <button id="btn-shield" type="button" title="Spend 3 shards for +3 shield (S)">⛨ Forge shield · 3 shards</button>
+      <p id="keys-hint">Keys <kbd>1</kbd>–<kbd>7</kbd> play · <kbd>←</kbd><kbd>→</kbd>+<kbd>Enter</kbd> select · <kbd>S</kbd> shield</p>
+    </div>
+    <p id="prompt" role="status" aria-live="polite"></p>
+    <div id="floaters" aria-hidden="true"></div>
+  </section>
+
+  <section id="overlay" hidden></section>
+  <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
